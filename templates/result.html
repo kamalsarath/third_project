@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🏏 Prediction Result</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .result-box {
+            background: white;
+            padding: 50px 70px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            animation: fadeIn 0.9s ease-in-out;
+        }
+
+        .emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: bounce 1.2s infinite alternate;
+        }
+
+        h1 {
+            color: #1565c0;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .outcome {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0d47a1;
+            background: #e3f2fd;
+            border-radius: 12px;
+            display: inline-block;
+            padding: 15px 40px;
+            animation: pop 0.6s ease-out;
+            box-shadow: 0 4px 10px rgba(21,101,192,0.2);
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 35px;
+            text-decoration: none;
+            background: #1976d2;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            background: #0d47a1;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* === Animations === */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <div class="emoji">🏏</div>
+        <h1>Predicted Ball Outcome</h1>
+        <div class="outcome">{{ predicted_class }}</div>
+        <a href="/">🔙 Back to Home</a>
+        <footer>Powered by AI • Cricket Analytics</footer>
+    </div>
+</body>
+</html>

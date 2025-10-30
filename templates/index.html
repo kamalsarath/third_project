@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🏏 Cricket Ball Outcome Predictor</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1565c0;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: 600;
+            margin-top: 12px;
+            color: #0d47a1;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #b0bec5;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
+        }
+
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 25px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏏 Cricket Ball Outcome Predictor</h1>
+        <form action="/predict" method="POST">
+            
+            <label for="bowler_name">Bowler Name:</label>
+            <select id="bowler_name" name="bowler_name" required>
+                {% for bowler in bowlers %}
+                <option value="{{ bowler }}">{{ bowler }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="pitch_condition">Pitch Condition:</label>
+            <select id="pitch_condition" name="pitch_condition" required>
+                {% for pitch in pitch_conditions %}
+                <option value="{{ pitch }}">{{ pitch }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="ball_condition">Ball Condition:</label>
+            <select id="ball_condition" name="ball_condition" required>
+                {% for ball in ball_conditions %}
+                <option value="{{ ball }}">{{ ball }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="bowling_speed">Bowling Speed (km/h):</label>
+            <input type="number" step="0.1" name="bowling_speed" id="bowling_speed" placeholder="e.g. 145.6" required>
+
+            <button type="submit">🎯 Predict Outcome</button>
+        </form>
+
+        <footer>
+            Built with ❤️ for Cricket Ana
